@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project 5 – Cogeneration System</title>
+  <style>
+    body {
+      font-family: "Calibri", "Arial", sans-serif;
+      font-size: 11pt;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+    .page {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 50px 60px;
+      background: #fff;
+    }
+    h1 {
+      font-size: 26pt;
+      color: #1f3864;
+      border-bottom: 2px solid #1f3864;
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      color: #222;
+    }
+    p {
+      margin: 0 0 10px 0;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 26px;
+      line-height: 1.7;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .highlight {
+      color: #c00000;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .bold-italic {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    /* State table */
+    .state-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 10pt;
+    }
+    .state-table th {
+      background-color: #1f3864;
+      color: #fff;
+      padding: 7px 9px;
+      text-align: center;
+      border: 1px solid #aaa;
+    }
+    .state-table td {
+      padding: 5px 9px;
+      border: 1px solid #aaa;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .state-table tr:nth-child(even) td {
+      background-color: #f2f5fb;
+    }
+
+    /* Task boxes */
+    .task-box {
+      border-left: 4px solid #1f3864;
+      background: #f2f5fb;
+      padding: 10px 16px;
+      margin: 12px 0 16px 0;
+      border-radius: 2px;
+    }
+    .task-box p {
+      margin: 4px 0;
+    }
+    .task-title {
+      font-weight: bold;
+      color: #1f3864;
+      font-size: 11pt;
+    }
+
+    /* Rubric table */
+    table.rubric {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 10.5pt;
+    }
+    table.rubric th {
+      background-color: #1f3864;
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+      border: 1px solid #aaa;
+    }
+    table.rubric td {
+      padding: 7px 10px;
+      border: 1px solid #aaa;
+      vertical-align: top;
+    }
+    table.rubric tr:nth-child(even) td {
+      background-color: #f2f5fb;
+    }
+    .marks-col {
+      text-align: center;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .section-row td {
+      background-color: #d6e4f0 !important;
+      font-weight: bold;
+      font-size: 10.5pt;
+    }
+    tfoot td {
+      background-color: #1f3864;
+      color: #fff;
+      font-weight: bold;
+      text-align: right;
+      padding: 8px 10px;
+    }
+    tfoot td.total-marks {
+      text-align: center;
+    }
+
+    @media print {
+      .page { margin: 0; padding: 40px 50px; max-width: 100%; }
+      body { font-size: 10.5pt; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Project 5 – Cogeneration System</h1>
+
+  <p><strong>Course Project: Thermodynamic Analysis and Performance Evaluation of a Gas Turbine Cogeneration System</strong></p>
+
+  <!-- OBJECTIVE -->
+  <h2>Objective:</h2>
+  <p>
+    This project requires students to perform a comprehensive thermodynamic analysis of the gas turbine
+    cogeneration system described in Figure 1 and Table 1. Students will apply first- and second-law
+    principles to evaluate system performance, quantify energy flows across all components, and assess
+    the overall efficiency and effectiveness of the cogeneration arrangement. <strong>(Total: 50 marks)</strong>
+  </p>
+
+  <!-- SYSTEM DESCRIPTION -->
+  <h2>System Description:</h2>
+  <p>
+    The system (Figure 1) produces a net electrical output of 30 MW while simultaneously supplying 14 kg/s
+    of saturated steam at 20 bar for process heating. Ambient air is compressed, preheated by turbine
+    exhaust, combusted with methane (CH₄), expanded through the gas turbine, and the remaining heat
+    recovered in the Heat-Recovery Steam Generator (HRSG). Stream data for all twelve states are
+    provided in Table 1.
+  </p>
+
+  <!-- STREAM DATA -->
+  <h2>Table 1 – Stream Information (Given Data):</h2>
+  <table class="state-table">
+    <thead>
+      <tr>
+        <th>State</th>
+        <th>Stream Description</th>
+        <th>Composition</th>
+        <th>ṁ (kg/s)</th>
+        <th>p (bar)</th>
+        <th>T (°C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Air inlet</td><td>Air</td><td>91.28</td><td>1.01</td><td>25.0</td></tr>
+      <tr><td>2</td><td>Compressor outlet → Air Preheater</td><td>Compressed air</td><td>91.28</td><td>10.13</td><td>330.6</td></tr>
+      <tr><td>3</td><td>Air Preheater outlet → Combustion Chamber</td><td>Preheated air</td><td>91.28</td><td>9.62</td><td>576.9</td></tr>
+      <tr><td>4</td><td>Combustion Chamber outlet → Gas Turbine</td><td>Combustion products</td><td>92.92</td><td>9.14</td><td>1246.9</td></tr>
+      <tr><td>5</td><td>Gas Turbine exhaust → Air Preheater</td><td>Combustion products</td><td>92.92</td><td>1.10</td><td>733.1</td></tr>
+      <tr><td>6</td><td>Air Preheater outlet → HRSG</td><td>Combustion products</td><td>92.92</td><td>1.07</td><td>506.7</td></tr>
+      <tr><td>7</td><td>HRSG exhaust → Stack</td><td>Combustion products</td><td>92.92</td><td>1.01</td><td>153.8</td></tr>
+      <tr><td>8</td><td>Feedwater inlet → HRSG</td><td>Water (liquid)</td><td>14.00</td><td>20.00</td><td>25.0</td></tr>
+      <tr><td>9</td><td>HRSG outlet → Process (Saturated Vapor)</td><td>Water (saturated steam)</td><td>14.00</td><td>20.00</td><td>212.5</td></tr>
+      <tr><td>10</td><td>Natural Gas fuel → Combustion Chamber</td><td>Methane (CH₄)</td><td>1.64</td><td>12.00</td><td>25.0</td></tr>
+      <tr><td>11</td><td>Power to Air Compressor</td><td>Mechanical power</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>12</td><td>Net Power output</td><td>Electrical power (30 MW)</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:10pt; color:#555;">
+    States 11 and 12 represent power streams: 29.66 MW (compressor drive) and 30.00 MW (net electrical output) respectively.
+  </p>
+
+  <!-- PROJECT TASKS -->
+  <h2>Project Tasks:</h2>
+
+  <div class="task-box">
+    <p class="task-title">Task 1 – Mass Balances and Stream Verification (5 marks)</p>
+    <ul>
+      <li>Perform a mass balance across the combustion chamber to verify the fuel-to-air mass flow ratio
+          using the stoichiometry of methane combustion (CH₄ + 2O₂ → CO₂ + 2H₂O).</li>
+      <li>Confirm that the stream mass flow rates in Table 1 are consistent with overall system mass conservation.</li>
+      <li>State any assumptions made regarding air composition and excess air.</li>
+    </ul>
+  </div>
+
+  <div class="task-box">
+    <p class="task-title">Task 2 – Component Energy Balances (15 marks)</p>
+    <p>For each of the five major components listed below, apply the steady-state energy balance
+       (Q̇ − Ẇ = Δḣ) and calculate the indicated quantities. Use the stream data in Table 1 and
+       appropriate thermodynamic property tables or ideal-gas relations.</p>
+    <ol>
+      <li><strong>Air Compressor:</strong> Calculate the compressor power input (Ẇ<sub>c</sub>)
+          and verify against the stated isentropic efficiency of 86%.</li>
+      <li><strong>Air Preheater:</strong> Calculate the heat transferred from the hot exhaust gas
+          to the compressed air and evaluate the preheater thermal effectiveness.</li>
+      <li><strong>Combustion Chamber:</strong> Determine the rate of heat input (Q̇<sub>in</sub>)
+          using the lower heating value (LHV) of methane (LHV = 50,050 kJ/kg) and perform an
+          energy balance to confirm exit conditions at state 4.</li>
+      <li><strong>Gas Turbine:</strong> Calculate the gross turbine power output (Ẇ<sub>t</sub>)
+          and verify against the stated isentropic efficiency of 86%.</li>
+      <li><strong>HRSG:</strong> Calculate the heat recovered from the exhaust gas (Q̇<sub>HRSG</sub>)
+          and verify that this matches the enthalpy rise of the steam from feedwater (state 8)
+          to saturated vapor (state 9).</li>
+    </ol>
+  </div>
+
+  <div class="task-box">
+    <p class="task-title">Task 3 – System Performance Metrics (10 marks)</p>
+    <ul>
+      <li>Calculate the <strong>net power output</strong> (Ẇ<sub>net</sub> = Ẇ<sub>t</sub> − Ẇ<sub>c</sub>)
+          and confirm agreement with the stated 30 MW.</li>
+      <li>Calculate the <strong>First-Law (thermal) efficiency</strong> of the cogeneration system:
+          <br><em>η<sub>th</sub> = (Ẇ<sub>net</sub> + Q̇<sub>process</sub>) / Q̇<sub>in</sub></em></li>
+      <li>Calculate the <strong>electrical efficiency</strong> (power-only basis):
+          <br><em>η<sub>elec</sub> = Ẇ<sub>net</sub> / Q̇<sub>in</sub></em></li>
+      <li>Calculate the <strong>Heat Utilization Factor (HUF)</strong>, accounting for both useful
+          electrical and thermal outputs relative to total fuel energy input.</li>
+      <li>Comment on the advantage of cogeneration over a conventional simple-cycle gas turbine
+          operating at the same conditions but without the HRSG.</li>
+    </ul>
+  </div>
+
+  <div class="task-box">
+    <p class="task-title">Task 4 – Second-Law (Exergy) Analysis (12 marks)</p>
+    <ul>
+      <li>Define the dead state (T₀ = 25°C, p₀ = 1.01 bar) and state the exergy reference conditions used.</li>
+      <li>Calculate the <strong>specific flow exergy</strong> at states 1 through 7 (combustion gas side)
+          and states 8 and 9 (steam side), using:
+          <br><em>ψ = (h − h₀) − T₀(s − s₀)</em></li>
+      <li>Determine the <strong>exergy destruction rate</strong> (İ) for each major component:
+          compressor, air preheater, combustion chamber, gas turbine, and HRSG.</li>
+      <li>Calculate the <strong>Second-Law (exergetic) efficiency</strong> of the overall cogeneration system.</li>
+      <li>Identify the component with the greatest irreversibility and explain the thermodynamic
+          reasons for the high exergy destruction in that component.</li>
+    </ul>
+  </div>
+
+  <div class="task-box">
+    <p class="task-title">Task 5 – Parametric Study and Design Recommendations (8 marks)</p>
+    <ul>
+      <li>Investigate the effect of varying the turbine inlet temperature (state 4) over the range
+          1100°C – 1400°C on: net power output, thermal efficiency, and cogeneration efficiency.
+          Present results in a clearly labelled table or graph.</li>
+      <li>Investigate the effect of varying the compressor pressure ratio (p₂/p₁) from 6 to 14
+          on thermal efficiency and specific work output. Identify the optimum pressure ratio.</li>
+      <li>Based on your analysis, propose two specific design modifications or operating changes
+          that could improve the overall system performance. Justify each recommendation with
+          quantitative or thermodynamic arguments.</li>
+    </ul>
+  </div>
+
+  <!-- DELIVERABLE -->
+  <h2>Deliverable:</h2>
+  <p>
+    Each group must submit a <strong>formal written technical report</strong>. The report must include:
+    an Executive Summary, Introduction and System Description, Methodology (assumptions and property
+    sources), detailed Results for Tasks 1–5, Discussion, Conclusions, and a full Reference List.
+    All calculations must be clearly presented with equations, values, and units shown at every step.
+    Figures and tables must be numbered and captioned.
+  </p>
+  <p>
+    <span class="highlight">Marks are awarded for technical correctness, clarity of working, and depth of engineering judgment.</span>
+  </p>
+
+  <!-- RESOURCES -->
+  <h2>Assumptions and Resources:</h2>
+  <ul>
+    <li>Treat air as an ideal gas; use standard air property tables (c<sub>p,air</sub> ≈ 1.005 kJ/kg·K at ambient,
+        variable with temperature where required).</li>
+    <li>Treat combustion products as ideal gas with c<sub>p,gas</sub> ≈ 1.10 kJ/kg·K (or use variable
+        property data as directed by your lecturer).</li>
+    <li>Neglect kinetic and potential energy changes across all components unless stated otherwise.</li>
+    <li>Use steam tables for water/steam properties at states 8 and 9.</li>
+    <li>LHV of methane (CH₄) = 50,050 kJ/kg. Chemical exergy of methane = 51,840 kJ/kg.</li>
+    <li>Recommended texts: Moran &amp; Shapiro <em>Fundamentals of Engineering Thermodynamics</em>;
+        Bejan, Tsatsaronis &amp; Moran <em>Thermal Design and Optimization</em>.</li>
+  </ul>
+
+  <!-- MARKING SCHEME -->
+  <h2>Assessment Rubric (50 Marks):</h2>
+
+  <table class="rubric">
+    <thead>
+      <tr>
+        <th style="width:28%">Criterion</th>
+        <th style="width:50%">Guideline / What to Include</th>
+        <th style="width:12%" class="marks-col">Marks</th>
+        <th style="width:10%" class="marks-col">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- TASK 1 -->
+      <tr class="section-row">
+        <td colspan="3">Task 1 – Mass Balances and Stream Verification</td>
+        <td class="marks-col">5</td>
+      </tr>
+      <tr>
+        <td>Combustion Stoichiometry and Mass Balance</td>
+        <td>
+          Correct stoichiometric equation for methane combustion. Fuel-to-air ratio verified
+          against Table 1 stream data. Overall mass conservation confirmed. Assumptions (excess
+          air, air composition) clearly stated.
+        </td>
+        <td class="marks-col">5</td>
+        <td></td>
+      </tr>
+
+      <!-- TASK 2 -->
+      <tr class="section-row">
+        <td colspan="3">Task 2 – Component Energy Balances</td>
+        <td class="marks-col">15</td>
+      </tr>
+      <tr>
+        <td>Air Compressor</td>
+        <td>
+          Correct energy balance equation stated. Compressor power (Ẇ<sub>c</sub>) calculated
+          accurately. Isentropic efficiency used correctly to relate actual to ideal work. Units
+          consistent; result within acceptable tolerance of given data.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Air Preheater</td>
+        <td>
+          Energy balance applied to both hot and cold sides. Heat transfer rate (Q̇<sub>AP</sub>)
+          correctly determined. Thermal effectiveness calculated and physically interpreted.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Combustion Chamber</td>
+        <td>
+          LHV correctly applied to determine Q̇<sub>in</sub>. Energy balance performed at the
+          combustion chamber. Exit enthalpy (state 4) verified. Any discrepancy acknowledged
+          and explained.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Gas Turbine</td>
+        <td>
+          Gross turbine output calculated. Isentropic efficiency correctly applied. Net power
+          (Ẇ<sub>net</sub> = Ẇ<sub>t</sub> − Ẇ<sub>c</sub>) shown and confirmed as ~30 MW.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>HRSG</td>
+        <td>
+          Heat transfer to steam side calculated using steam table enthalpies for states 8 and 9.
+          Gas-side heat release (states 6→7) verified to match. Steam generation rate of 14 kg/s
+          confirmed.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+
+      <!-- TASK 3 -->
+      <tr class="section-row">
+        <td colspan="3">Task 3 – System Performance Metrics</td>
+        <td class="marks-col">10</td>
+      </tr>
+      <tr>
+        <td>Net Power and Efficiency Calculations</td>
+        <td>
+          Ẇ<sub>net</sub> correctly derived and confirmed. Thermal efficiency (η<sub>th</sub>),
+          electrical efficiency (η<sub>elec</sub>), and Heat Utilization Factor all correctly
+          defined, formulae stated, and numerically evaluated with correct units.
+        </td>
+        <td class="marks-col">6</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Cogeneration Advantage</td>
+        <td>
+          Coherent quantitative or semi-quantitative comparison against a conventional simple-cycle
+          (power only) plant at the same conditions. Clear engineering argument for the efficiency
+          benefit of recovering process heat.
+        </td>
+        <td class="marks-col">4</td>
+        <td></td>
+      </tr>
+
+      <!-- TASK 4 -->
+      <tr class="section-row">
+        <td colspan="3">Task 4 – Second-Law (Exergy) Analysis</td>
+        <td class="marks-col">12</td>
+      </tr>
+      <tr>
+        <td>Dead State and Flow Exergy Calculations</td>
+        <td>
+          Dead state clearly defined. Flow exergy formula correctly stated. Specific flow exergy
+          computed at a minimum of six key states (1, 2, 3, 4, 5, 6, 7, 8, 9). Property values
+          referenced from appropriate sources.
+        </td>
+        <td class="marks-col">4</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Exergy Destruction by Component</td>
+        <td>
+          Exergy balance correctly applied to each of the five major components. Exergy destruction
+          rates (İ) reported in MW or kW for each component. Results are physically plausible and
+          internally consistent.
+        </td>
+        <td class="marks-col">4</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Second-Law Efficiency and Interpretation</td>
+        <td>
+          Overall exergetic efficiency correctly defined and calculated. Component with greatest
+          irreversibility correctly identified. Sound thermodynamic explanation given (e.g., large
+          temperature difference and chemical reaction in the combustion chamber). Practical
+          significance discussed.
+        </td>
+        <td class="marks-col">4</td>
+        <td></td>
+      </tr>
+
+      <!-- TASK 5 -->
+      <tr class="section-row">
+        <td colspan="3">Task 5 – Parametric Study and Design Recommendations</td>
+        <td class="marks-col">8</td>
+      </tr>
+      <tr>
+        <td>Turbine Inlet Temperature Parametric Study</td>
+        <td>
+          Systematic variation of T₄ across the specified range. Results for Ẇ<sub>net</sub>,
+          η<sub>th</sub>, and cogeneration efficiency presented in a table or clearly labelled graph.
+          Trends correctly identified and physically explained.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Pressure Ratio Parametric Study</td>
+        <td>
+          Systematic variation of p₂/p₁ across specified range. Efficiency and specific work results
+          plotted or tabulated. Optimum pressure ratio identified with justification. Correct
+          explanation of the trade-off between compressor and turbine work.
+        </td>
+        <td class="marks-col">3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Design Recommendations</td>
+        <td>
+          Two specific and realistic recommendations proposed. Each recommendation supported by
+          quantitative evidence from the parametric study or exergy analysis. Engineering feasibility
+          and practical constraints acknowledged.
+        </td>
+        <td class="marks-col">2</td>
+        <td></td>
+      </tr>
+
+      <!-- REPORT QUALITY -->
+      <tr class="section-row">
+        <td colspan="3">Report Quality and Presentation</td>
+        <td class="marks-col">—</td>
+      </tr>
+      <tr>
+        <td>Technical Writing and Report Structure</td>
+        <td>
+          Report follows the specified structure (Executive Summary through References). Equations
+          numbered and referenced in text. Tables and figures captioned and numbered. Units
+          consistent throughout. Assumptions explicitly stated. Sources properly cited.
+          <em>Note: marks for this criterion are distributed across Tasks 1–5 above (clarity
+          of working is embedded in each task mark).</em>
+        </td>
+        <td class="marks-col">—</td>
+        <td></td>
+      </tr>
+
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="2" style="text-align:right; padding-right:12px;">Total Project Mark</td>
+        <td class="total-marks" colspan="2">&nbsp;&nbsp;50 marks&nbsp;&nbsp;</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p style="margin-top:14px; font-size:10pt; color:#555;">
+    Partial credit is awarded where method is correct but numerical errors occur. Show all working clearly.
+    A correct answer with no supporting working will not receive full marks.
+  </p>
+
+  <p style="margin-top: 20px;">
+    <span class="highlight">Marks are awarded based on technical correctness, rigour of thermodynamic analysis,
+    clarity of presentation, and the quality of engineering judgment demonstrated.</span>
+  </p>
+
+</div>
+</body>
+</html>
